@@ -1,10 +1,9 @@
 // === GANTI DI SINI ===
-const NOMOR_WA = "628000000000"; // nomor WhatsApp Anda, awali 62
+const NOMOR_WA = "6281927467246"; // nomor WhatsApp Anda, awali 62
 const PRODUK = [
-  { kode: "TMP", nama: "Template Portfolio", harga: 75000, gaya: "" },
-  { kode: "UI",  nama: "Paket UI Kit",       harga: 40000, gaya: "gray" },
-  { kode: "BOT", nama: "Jasa Setup Bot",     harga: 100000, gaya: "dark" },
-  { kode: "WEB", nama: "Landing Page",       harga: 150000, gaya: "" },
+  // harga: isi angka (contoh 50000), atau null = "Tanya harga"
+  { kode: "MD",  nama: "Bot WA MD",     harga: null, gaya: "" },
+  { kode: "BOT", nama: "Pembuatan Bot", harga: null, gaya: "dark" },
 ];
 
 // Layar loading
@@ -19,7 +18,7 @@ if (wadah) {
     return `<article class="card ${p.gaya} reveal">
       <div class="top"><span class="icon">${p.kode}</span><small>PRODUK DIGITAL</small></div>
       <h3>${p.nama}</h3>
-      <div class="price"><span>Rp ${p.harga.toLocaleString("id-ID")}</span>
+      <div class="price"><span>${p.harga ? "Rp " + p.harga.toLocaleString("id-ID") : "Tanya harga"}</span>
       <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/${NOMOR_WA}?text=${pesan}">Order ↗</a></div>
     </article>`;
   }).join("");
